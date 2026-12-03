@@ -29,3 +29,9 @@ token.txt
 .intellijPlatform
 .qodana
 build
+
+# macOS
+.DS_Store
+
+# Audit report
+ponytail.md
