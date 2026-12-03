@@ -9,13 +9,10 @@ Coin flipping or 'head or tails' is the way of resolving argues (internal or ext
 You're throwing a coin in the air and checking on which side it landed.
 
 ### Usage instruction:
-Go to the Menu bar and choose 'Tools' on the menu.
+Open 'Tools' > 'Heads or Tails'.
 
-On the top, you should see the 'Head or Tails' option.
-
-Choose a side 'head' or 'tail' and press the option.
-
-You can find the side of the coin in the event log in the left bottom.
+Pick a side 'head' or 'tail' and press the option.
+The result shows in a balloon notification.
 <!-- Plugin description end -->
 
 

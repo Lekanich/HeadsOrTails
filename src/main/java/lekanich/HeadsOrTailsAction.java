@@ -1,10 +1,7 @@
 package lekanich;
 
-import java.util.Optional;
-import com.intellij.notification.NotificationAction;
-import com.intellij.notification.NotificationGroup;
+import com.intellij.notification.NotificationGroupManager;
 import com.intellij.notification.NotificationType;
-import com.intellij.notification.Notifications.Bus;
 import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import com.intellij.openapi.diagnostic.Logger;
@@ -57,14 +54,12 @@ public class HeadsOrTailsAction extends AnAction {
 						final String title,
 						final String subTitle,
 						final String message) {
-		Optional.ofNullable(NotificationGroup.findRegisteredGroup(HeadsOrTailsBundle.message("heads.or.tails.title")))
-				.map(group -> group.createNotification(message, NotificationType.INFORMATION)
-						.setTitle(title)
-						.setSubtitle(subTitle)
-						.setIcon(HeadsOrTailsIcons.COIN)
-						.addAction(NotificationAction.createSimpleExpiring("", () -> {
-						})))
-				.ifPresent(notification -> Bus.notify(notification, e.getProject()));
+		NotificationGroupManager.getInstance().getNotificationGroup("Heads or Tails")
+				.createNotification(message, NotificationType.INFORMATION)
+				.setTitle(title)
+				.setSubtitle(subTitle)
+				.setIcon(HeadsOrTailsIcons.COIN)
+				.notify(e.getProject());
 	}
 
 	@Override
