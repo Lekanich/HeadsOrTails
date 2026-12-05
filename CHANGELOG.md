@@ -7,6 +7,10 @@
 - Update dependencies
 - Add Error Report Submitter
 
+### Fixed
+
+- Fix typos in the funny subtitles
+
 ## 2024.1.1
 
 - Update dependencies
