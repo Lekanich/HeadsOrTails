@@ -2,7 +2,21 @@
 
 # Head or Tails Plugin Changelog
 
-## [Unreleased]
+## Unreleased
+
+### Added
+
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## 2024.3.1 - 2026-12-05
 
 - Update dependencies
 - Add Error Report Submitter
