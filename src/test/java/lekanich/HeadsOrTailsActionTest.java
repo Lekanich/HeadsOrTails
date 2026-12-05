@@ -5,7 +5,7 @@ import static org.junit.Assert.assertEquals;
 import lekanich.HeadsOrTailsAction.Coin;
 import org.junit.Test;
 
-public class HeadsOrTailsActonTest {
+public class HeadsOrTailsActionTest {
     @Test
     public void zeroIsEdge() {
         assertEquals(Coin.EDGE, HeadsOrTailsAction.flipCoin(0.0));
