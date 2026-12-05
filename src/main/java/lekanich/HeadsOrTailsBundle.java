@@ -10,20 +10,7 @@ public class HeadsOrTailsBundle extends AbstractBundle {
      */
     @NonNls
     private static final String BUNDLE_NAME = "messages.HeadsOrTailsBundle";
-    private static final String[] KEYS_FUNNY_SUBTITLES = {
-            "heads.or.tails.intro.m0.empty",
-            "heads.or.tails.intro.m1",
-            "heads.or.tails.intro.m2",
-            "heads.or.tails.intro.m3",
-            "heads.or.tails.intro.m4",
-            "heads.or.tails.intro.m5",
-            "heads.or.tails.intro.m6",
-            "heads.or.tails.intro.m7",
-            "heads.or.tails.intro.m8",
-            "heads.or.tails.intro.m9",
-            "heads.or.tails.intro.m10",
-            "heads.or.tails.intro.m11"
-    };
+    private static final String INTRO_KEY_PREFIX = "heads.or.tails.intro.m";
 
     /**
      * The {@link java.util.ResourceBundle} instance.
@@ -38,11 +25,18 @@ public class HeadsOrTailsBundle extends AbstractBundle {
         return BUNDLE.getMessage(key, params);
     }
 
+    /**
+     * Counts the intro lines: keys {@code heads.or.tails.intro.m0}, {@code m1}, ... until a key is missing.
+     */
     public static int getFunnyIntrosSize() {
-        return KEYS_FUNNY_SUBTITLES.length;
+        int size = 0;
+        while (BUNDLE.containsKey(INTRO_KEY_PREFIX + size)) {
+            size++;
+        }
+        return size;
     }
 
     public static String getFunnyIntrosByIndex(final int index) {
-        return BUNDLE.getMessage(KEYS_FUNNY_SUBTITLES[index]);
+        return BUNDLE.getMessage(INTRO_KEY_PREFIX + index);
     }
 }
