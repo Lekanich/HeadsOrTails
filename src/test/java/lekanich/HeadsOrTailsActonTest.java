@@ -1,30 +1,43 @@
 package lekanich;
 
-import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-import java.util.stream.LongStream;
+import static org.junit.Assert.assertEquals;
+
 import lekanich.HeadsOrTailsAction.Coin;
-import org.hamcrest.MatcherAssert;
-import org.hamcrest.Matchers;
 import org.junit.Test;
 
 public class HeadsOrTailsActonTest {
-    public static final long TEST_FLIP_COIN_COUNT = 1_000_000_000L;
+    @Test
+    public void zeroIsEdge() {
+        assertEquals(Coin.EDGE, HeadsOrTailsAction.flipCoin(0.0));
+    }
 
     @Test
-    public void checkRightnessOfFlipCoin() {
-        Map<HeadsOrTailsAction.Coin, Long> result = LongStream.range(0, TEST_FLIP_COIN_COUNT)
-                .mapToObj(i -> HeadsOrTailsAction.flipCoin())
-                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+    public void lowerHalfIsHead() {
+        assertEquals(Coin.HEAD, HeadsOrTailsAction.flipCoin(0.25));
+    }
 
-        Long headsAmount = result.get(HeadsOrTailsAction.Coin.HEAD);
-        Long tailsAmount = result.get(HeadsOrTailsAction.Coin.TAIL);
-        long delta = Math.abs(headsAmount - tailsAmount);
+    @Test
+    public void upperHalfIsTail() {
+        assertEquals(Coin.TAIL, HeadsOrTailsAction.flipCoin(0.75));
+    }
 
-        long thresholdValue = (long) (TEST_FLIP_COIN_COUNT * 0.002);
-        System.out.printf("heads: '%d' tails: '%d' edge: '%d' delta: '%d' (%s%%)%n",
-                headsAmount, tailsAmount, result.getOrDefault(Coin.EDGE, 0L), delta, 100. * delta / TEST_FLIP_COIN_COUNT);
-        MatcherAssert.assertThat("Delta between head and tails is more than expected", delta, Matchers.lessThan(thresholdValue));
+    @Test
+    public void boundariesBelongToExpectedCoin() {
+        assertEquals(Coin.EDGE, HeadsOrTailsAction.flipCoin(1.0E-9));
+        assertEquals(Coin.HEAD, HeadsOrTailsAction.flipCoin(0.5));
+        assertEquals(Coin.TAIL, HeadsOrTailsAction.flipCoin(0.9999999));
+    }
+
+    @Test
+    public void randomFlipsGiveBalancedResult() {
+        int total = 1_000_000;
+        int heads = 0;
+        for (int i = 0; i < total; i++) {
+            if (HeadsOrTailsAction.flipCoin() == Coin.HEAD) {
+                heads++;
+            }
+        }
+        // Normal spread is about 500. The limit is 10 times larger.
+        assertEquals(total / 2.0, heads, 5_000);
     }
 }

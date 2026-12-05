@@ -36,8 +36,10 @@ public class HeadsOrTailsAction extends AnAction {
 	}
 
 	public static Coin flipCoin() {
-		double result = Math.random();
+		return flipCoin(Math.random());
+	}
 
+	static Coin flipCoin(final double result) {
 		if (result <= EDGE_CONST) {
 			return Coin.EDGE;
 		} else if (result < HALF_CONST) {
