@@ -4,14 +4,12 @@ import com.intellij.notification.NotificationGroupManager;
 import com.intellij.notification.NotificationType;
 import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.diagnostic.Logger;
 import icons.HeadsOrTailsIcons;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
 public class HeadsOrTailsAction extends AnAction {
-	private static final Logger LOGGER = Logger.getInstance(HeadsOrTailsAction.class);
 	private static final double EDGE_CONST = 1.0E-9;
 	private static final double HALF_CONST = 0.5 + EDGE_CONST / 10;
 
@@ -29,7 +27,6 @@ public class HeadsOrTailsAction extends AnAction {
 	public void actionPerformed(@NotNull final AnActionEvent e) {
 		Coin result = flipCoin();
 
-		LOGGER.trace(result.getKey() + " : " + result);
 		String title = HeadsOrTailsBundle.message("heads.or.tails.title");
 		int index = (int) (HeadsOrTailsBundle.getFunnyIntrosSize() * Math.random());
 		String subTitle = HeadsOrTailsBundle.getFunnyIntrosByIndex(index);
