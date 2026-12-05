@@ -1,24 +1,13 @@
-import io.gitlab.arturbosch.detekt.Detekt
 import org.jetbrains.changelog.Changelog
 import org.jetbrains.changelog.markdownToHTML
 import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
-import org.jetbrains.intellij.platform.gradle.models.ProductRelease.Channel
 import java.time.LocalDate
 
 fun properties(key: String): Provider<String> = providers.gradleProperty(key)
 
-fun environment(key: String): Provider<String> = providers.environmentVariable(key)
-
-fun isProperty(key: String, defaultValue: Boolean = false): Boolean =
-    getBooleanValue(providers.gradleProperty(key), key, "Property", defaultValue)
-
 fun isEnv(key: String, defaultValue: Boolean = false): Boolean =
-    getBooleanValue(providers.environmentVariable(key), key, "Environment", defaultValue)
-
-private fun getBooleanValue(provider: Provider<String>, key: String, label: String, defaultValue: Boolean): Boolean {
-    return provider.map { it.toBoolean() }.getOrElse(defaultValue)
-}
+    providers.environmentVariable(key).map { it.toBoolean() }.getOrElse(defaultValue)
 
 val isCI: Boolean by lazy { isEnv("CI") }
 
@@ -28,10 +17,8 @@ val isNotCI: Boolean
 plugins {
     // Java support
     id("java")
-    alias(libs.plugins.kotlin)
     alias(libs.plugins.intelliJPlatform)
     alias(libs.plugins.changelog)
-    alias(libs.plugins.detekt)
     checkstyle
 }
 
@@ -39,8 +26,10 @@ group = properties("pluginGroup").get()
 version = properties("pluginVersion").get()
 
 // Set the JVM language level used to build the project.
-kotlin {
-    jvmToolchain(21)
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
 }
 
 // Configure project's dependencies
@@ -55,7 +44,6 @@ repositories {
 
 // Dependencies are managed with Gradle version catalog - read more: https://docs.gradle.org/current/userguide/platforms.html#sub:version-catalog
 dependencies {
-    detektPlugins(libs.detektFormatting)
     testImplementation(libs.junit)
     testImplementation(libs.hamcrest)
 
@@ -167,62 +155,12 @@ changelog {
     groups = listOf("Added", "Changed", "Deprecated", "Removed", "Fixed", "Security")
 }
 
-// Configure detekt plugin.
-// Read more: https://detekt.github.io/detekt/kotlindsl.html
-detekt {
-    config.setFrom("./detekt-config.yml")
-    buildUponDefaultConfig = true
-}
-
 checkstyle {
     toolVersion = "10.3.3"
 }
 
 tasks {
-    withType<Detekt> {
-        jvmTarget = "21"
-        reports {
-            // Enable/Disable XML report (default: true)
-            xml.required = false
-            xml.outputLocation = file("build/reports/detekt.xml")
-            // Enable/Disable HTML report (default: true)
-            html.required = true
-            html.outputLocation = file("build/reports/detekt.html")
-            // Enable/Disable TXT report (default: true)
-            txt.required = false
-            txt.outputLocation = file("build/reports/detekt.txt")
-        }
-    }
-
     withType<Checkstyle>().configureEach {
         configFile = file("config/checkstyle/checkstyle.xml")
-    }
-
-    runIde {
-//        jvmArgs.add("-Didea.ProcessCanceledException=disabled")
-//        systemProperty 'idea.auto.reload.plugins', false
-        systemProperty("eye.debug.run", true)
-    }
-}
-
-intellijPlatformTesting {
-    runIde {
-        register("runIdeForUiTests") {
-            task {
-                jvmArgumentProviders +=
-                    CommandLineArgumentProvider {
-                        listOf(
-                            "-Drobot-server.port=8082",
-                            "-Dide.mac.message.dialogs.as.sheets=false",
-                            "-Djb.privacy.policy.text=<!--999.999-->",
-                            "-Djb.consents.confirmation.enabled=false",
-                        )
-                    }
-            }
-
-            plugins {
-                robotServerPlugin()
-            }
-        }
     }
 }

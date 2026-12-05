@@ -4,27 +4,17 @@ junit = "4.13.2"
 hamcrest = "3.0"
 
 #plugins
-kotlin = "2.4.21"
 changelog = "2.5.0"
 intelliJPlatform = "2.20.1"
-detekt = "1.23.8"
-ktlint = "14.2.0"
 
 [libraries]
-detektFormatting = { group = "io.gitlab.arturbosch.detekt", name = "detekt-formatting", version.ref = "detekt" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 # https://mvnrepository.com/artifact/org.hamcrest/hamcrest
 hamcrest = { group = "org.hamcrest", name = "hamcrest", version.ref = "hamcrest" }
 
 
 [plugins]
-# Kotlin support
-kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 # gradle-changelog-plugin - read more: https://github.com/JetBrains/gradle-changelog-plugin
 changelog = { id = "org.jetbrains.changelog", version.ref = "changelog" }
 # gradle-intellij-plugin - read more: https://github.com/JetBrains/gradle-intellij-plugin
 intelliJPlatform = { id = "org.jetbrains.intellij.platform", version.ref = "intelliJPlatform" }
-# detekt linter - read more: https://detekt.github.io/detekt/gradle.html
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
-# ktlint linter - read more: https://github.com/JLLeitschuh/ktlint-gradle
-ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }

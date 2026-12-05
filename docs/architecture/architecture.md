@@ -45,7 +45,6 @@ HeadsOrTails/
 ├── settings.gradle.kts
 ├── gradle.properties           Plugin and platform versions
 ├── gradle/libs.versions.toml   Version catalog
-├── detekt-config.yml
 ├── config/checkstyle/          Checkstyle rules
 ├── README.md                   Plugin description and roadmap
 ├── CHANGELOG.md                Change notes
@@ -141,7 +140,7 @@ Balloon notification on the current project
 
 ## 8. Build and release
 
-- **Gradle plugins:** `java`, Kotlin, `org.jetbrains.intellij.platform`, `org.jetbrains.changelog`, detekt, and `checkstyle`.
+- **Gradle plugins:** `java`, `org.jetbrains.intellij.platform`, `org.jetbrains.changelog`, and `checkstyle`.
 - **Platform:** IntelliJ IDEA Community 2024.3. The value `pluginSinceBuild` is 243. The plugin has no `untilBuild`.
 - **Description:** The build takes it from the "Plugin description" block in `README.md`.
 - **Change notes:** The build takes them from `CHANGELOG.md`.
