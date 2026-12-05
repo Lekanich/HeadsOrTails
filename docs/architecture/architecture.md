@@ -62,7 +62,7 @@ HeadsOrTails/
     │   ├── icons/coin.svg
     │   ├── icons/coin_dark.svg
     │   └── messages/HeadsOrTailsBundle.properties
-    └── test/java/lekanich/HeadsOrTailsActonTest.java
+    └── test/java/lekanich/HeadsOrTailsActionTest.java
 ```
 
 All code is Java. The build uses JVM toolchain 21.
@@ -76,7 +76,7 @@ File: `src/main/java/lekanich/HeadsOrTailsAction.java`
 This class extends `AnAction`. It has three parts.
 
 - **Enum `Coin`.** The values are `HEAD`, `TAIL`, and `EDGE`. Each value holds a bundle key.
-- **Method `flipCoin()`.** This method is public and static. It returns one `Coin` value.
+- **Method `flipCoin()`.** This method is public and static. It returns one `Coin` value. It calls the package-private `flipCoin(double)`, which tests use.
 - **Method `notify`.** This method gets the notification group from `NotificationGroupManager`. It creates an information notification. The notification has a title, a subtitle, and the coin icon. The method shows the notification on the current project.
 
 The method `actionPerformed` calls `flipCoin()`. It picks a random subtitle from `HeadsOrTailsBundle`. Then it calls `notify`.
@@ -89,7 +89,7 @@ This class extends `AbstractBundle`. It is a singleton for `messages.HeadsOrTail
 
 - `message(key, params...)` returns a text. The annotation `@PropertyKey` checks the key.
 - `getFunnyIntrosSize()` returns the number of subtitles.
-- `getFunnyIntrosByIndex(i)` returns one subtitle. The keys are `heads.or.tails.intro.m0.empty` to `m11`. The class holds them in a fixed array.
+- `getFunnyIntrosByIndex(i)` returns one subtitle. The keys are `heads.or.tails.intro.m0` to `m11`. The class counts keys until one is missing. To add a subtitle, add the next key to the properties file.
 
 ### 5.3 HeadsOrTailsIcons
 
@@ -117,7 +117,7 @@ File: `src/main/resources/META-INF/plugin.xml`
 | Notification group | `Heads or Tails`, display type `BALLOON`, title key `heads.or.tails.title` |
 | Error handler      | `com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter` |
 | Action group       | `heads.or.tails`, added first in `ToolsMenu`                       |
-| Action             | `lekanich.HeadsOrTailsAction`, text "Heads or Tails", description "Throw a coin" |
+| Action             | `lekanich.HeadsOrTailsAction`, text and description come from the bundle keys `action.lekanich.HeadsOrTailsAction.text` and `.description` |
 
 The plugin has no services, listeners, or settings pages.
 
@@ -146,25 +146,20 @@ Balloon notification on the current project
 - **Change notes:** The build takes them from `CHANGELOG.md`.
 - **Verification:** The plugin verifier checks several IDE versions. Outside CI, it also checks the latest IDE.
 - **Signing and publishing:** The build signs the plugin. It reads the publish token from `token.txt` if the file exists. It selects the channel from the pre-release label in the version.
-- **CI** (`.github/workflows/build.yml`) has three jobs: `build`, `test` (runs `check`), and `verify` (runs `verifyPlugin`).
+- **CI** (`.github/workflows/build.yml`) has two parallel jobs: `test` (runs `check`) and `verify` (runs `verifyPlugin`).
 - **Cleanup** (`.github/workflows/cleanup.yml`) deletes old workflow runs.
 - **Release** (`.github/scripts/release.sh`) pushes the release commit and the tag in one atomic push.
 - **Dependabot** (`.github/dependabot.yml`) updates dependencies.
 
 ## 9. Tests
 
-The project has one test: `HeadsOrTailsActonTest.checkRightnessOfFlipCoin`. It uses JUnit 4 and Hamcrest.
+The project has two test classes. They use JUnit 4.
 
-1. The test calls `flipCoin()` 1,000,000,000 times.
-2. The test counts heads and tails.
-3. The test checks that the difference is less than 0.2% of the total.
+- `HeadsOrTailsActionTest` tests `flipCoin(double)` at the values `0.0`, `0.25`, `0.75`, and the boundaries. It also runs one million random flips and checks the balance of heads.
+- `HeadsOrTailsBundleTest` checks that the bundle finds all 12 subtitles.
 
-The command `./gradlew check` runs this test. The project has no platform fixture tests. No test covers the bundle or the notification.
+The command `./gradlew check` runs these tests. The project has no platform fixture tests. No test covers the notification.
 
 ## 10. Known limits
 
-- `plugin.xml` hardcodes the action text and description. It does not read them from the bundle.
 - The README description says "pick a side". The code has no side choice.
-- The test class name has a typo: "Acton".
-- The test takes a long time because it flips the coin one billion times.
-- The build files keep some template settings, for example the `runIdeForUiTests` configuration and `println` calls during configuration.
