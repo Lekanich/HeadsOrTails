@@ -55,9 +55,6 @@ repositories {
 
 // Dependencies are managed with Gradle version catalog - read more: https://docs.gradle.org/current/userguide/platforms.html#sub:version-catalog
 dependencies {
-    compileOnly(libs.lombok)
-    annotationProcessor(libs.lombok)
-
     detektPlugins(libs.detektFormatting)
     testImplementation(libs.junit)
     testImplementation(libs.hamcrest)

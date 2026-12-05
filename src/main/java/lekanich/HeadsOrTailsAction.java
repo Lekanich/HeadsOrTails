@@ -5,22 +5,26 @@ import com.intellij.notification.NotificationType;
 import com.intellij.openapi.actionSystem.AnAction;
 import com.intellij.openapi.actionSystem.AnActionEvent;
 import icons.HeadsOrTailsIcons;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 
 public class HeadsOrTailsAction extends AnAction {
 	private static final double EDGE_CONST = 1.0E-9;
 	private static final double HALF_CONST = 0.5 + EDGE_CONST / 10;
 
-	@RequiredArgsConstructor
 	public enum Coin {
 		HEAD("heads.or.tails.head"),
 		TAIL("heads.or.tails.tail"),
 		EDGE("heads.or.tails.edge");
 
-		@Getter
 		private final String key;
+
+		Coin(final String key) {
+			this.key = key;
+		}
+
+		public String getKey() {
+			return key;
+		}
 	}
 
 	@Override

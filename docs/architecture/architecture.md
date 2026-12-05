@@ -66,7 +66,7 @@ HeadsOrTails/
     └── test/java/lekanich/HeadsOrTailsActonTest.java
 ```
 
-All code is Java. The build uses JVM toolchain 21. The plugin uses Lombok at compile time.
+All code is Java. The build uses JVM toolchain 21.
 
 ## 5. Components
 
