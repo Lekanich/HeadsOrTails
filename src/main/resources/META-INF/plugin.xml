@@ -16,7 +16,7 @@
     <actions>
         <group id="heads.or.tails">
             <add-to-group group-id="ToolsMenu" anchor="first"/>
-            <action id="lekanich.HeadsOrTailsAction" description="Throw a coin" text="Heads or Tails"
+            <action id="lekanich.HeadsOrTailsAction"
                     class="lekanich.HeadsOrTailsAction" icon="HeadsOrTailsIcons.COIN"/>
         </group>
     </actions>
