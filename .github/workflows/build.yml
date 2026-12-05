@@ -1,10 +1,6 @@
-# GitHub Actions Workflow is created for testing and preparing the plugin release in the following steps:
-# - Validate Gradle Wrapper.
-# - Run 'test' and 'verifyPlugin' tasks.
-# - Run Qodana inspections.
-# - Run the 'buildPlugin' task and prepare artifact for further tests.
-# - Run the 'runPluginVerifier' task.
-# - Create a draft release.
+# GitHub Actions Workflow checks the plugin in two parallel jobs:
+# - Run the 'check' task (tests and Checkstyle).
+# - Run the 'verifyPlugin' task (plugin structure and IntelliJ Plugin Verifier).
 #
 # The workflow is triggered on push and pull_request events.
 #
@@ -29,35 +25,9 @@ concurrency:
 
 jobs:
 
-  # Prepare the environment and build the plugin
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-
-      # Check out the current repository
-      - name: Fetch Sources
-        uses: actions/checkout@v7
-
-      # Set up the Java environment for the next steps
-      - name: Setup Java
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: zulu
-          java-version: 21
-
-      # Setup Gradle
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-
-      # Build plugin
-      - name: Build plugin
-        run: ./gradlew buildPlugin
-
-  # Run tests and upload a code coverage report
+  # Run tests and Checkstyle
   test:
     name: Test
-    needs: [ build ]
     runs-on: ubuntu-latest
     steps:
 
@@ -93,7 +63,6 @@ jobs:
   # Run plugin structure verification along with IntelliJ Plugin Verifier
   verify:
     name: Verify plugin
-    needs: [ build ]
     runs-on: ubuntu-latest
     steps:
 
