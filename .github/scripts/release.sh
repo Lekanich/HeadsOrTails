@@ -22,7 +22,7 @@ if ! git fetch --quiet origin "$branch"; then
 	exit 1
 fi
 
-version="$(./gradlew properties | sed -n 's/^pluginVersion:[[:space:]]*//p' | sed 's/[[:space:]]*$//')"
+version="$(./gradlew -q properties | sed -n 's/^pluginVersion:[[:space:]]*//p' | sed 's/[[:space:]]*$//')"
 if [[ -z "$version" ]]; then
 	printf 'Error: pluginVersion is missing from gradle.properties.\n' >&2
 	exit 1

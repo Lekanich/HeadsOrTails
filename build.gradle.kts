@@ -17,9 +17,7 @@ fun isEnv(key: String, defaultValue: Boolean = false): Boolean =
     getBooleanValue(providers.environmentVariable(key), key, "Environment", defaultValue)
 
 private fun getBooleanValue(provider: Provider<String>, key: String, label: String, defaultValue: Boolean): Boolean {
-    val result = provider.map { it.toBoolean() }.getOrElse(defaultValue)
-    println("$label '$key' = $result")
-    return result
+    return provider.map { it.toBoolean() }.getOrElse(defaultValue)
 }
 
 val isCI: Boolean by lazy { isEnv("CI") }
@@ -39,8 +37,6 @@ plugins {
 
 group = properties("pluginGroup").get()
 version = properties("pluginVersion").get()
-
-println("ArtifactVersion is : ${properties("pluginVersion").get()}")
 
 // Set the JVM language level used to build the project.
 kotlin {
