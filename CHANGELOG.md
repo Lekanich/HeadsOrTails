@@ -8,6 +8,8 @@
 
 ### Changed
 
+- GitHub Actions - migrate the deprecated `jlumbroso/free-disk-space` input to `preinstalled-runtimes`
+
 ### Deprecated
 
 ### Removed
