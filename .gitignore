@@ -29,9 +29,16 @@ token.txt
 .intellijPlatform
 .qodana
 build
+.kotlin
 
-# macOS
+#mac
 .DS_Store
 
-# Audit report
+# Gradle daemon JVM properties (auto-generated, environment-specific)
+gradle/gradle-daemon-jvm.properties
+.env
+
+#mine
 ponytail.md
+ideas.md
+tips.txt
